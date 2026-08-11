@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adults I &amp; II Final — Cram Sheet &amp; Flashcards (Modules 1–12)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#c2621a;--roseL:#e07d35;--roseD:#8b3e08;--roseBg:#fdf1e0;--roseBorder:#e8c082;
+  --mocha:#2a3833;--mochaL:#455a52;--mochaD:#1a241f;--blushL:#eaf3ee;--cream:#fdfcf6;
+  --tx:#1c2b26;--tx2:#3a4f47;--tx3:#748a80;
+  --border:#cfe0d5;--borderL:#e6efe9;
+  --ok:#2d6a4a;--okBg:#e8f5ec;--okBorder:#a0d4b6;
+  --err:#a13a2a;--errBg:#fdf0ee;--warn:#8a5a1a;--warnBg:#fef8ee;
+  --surface:#fffefb;--surface2:#eef5f0;--bg:#f2f0e6;
+  --shadow:0 1px 4px rgba(20,30,25,.09);--shadow2:0 6px 24px rgba(20,30,25,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif}
+body{min-height:100vh}
+
+.master-tabbar{position:sticky;top:0;z-index:500;display:flex;background:var(--mochaD);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.master-tab-btn{flex:1;text-align:center;padding:.85rem 1rem;font-family:'Inter',sans-serif;font-size:.92rem;font-weight:700;color:rgba(255,255,255,.6);background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;transition:all .15s}
+.master-tab-btn:hover{color:#fff;background:rgba(255,255,255,.06)}
+.master-tab-btn.on{color:#fff;border-bottom-color:var(--roseL);background:rgba(255,255,255,.08)}
+.master-panel{display:none}
+.master-panel.on{display:block}
+
+/* CRAM SHEET */
+#tab-cramsheet{font-family:'Segoe UI',Arial,sans-serif;font-size:13px;line-height:1.48;max-width:1200px;margin:0 auto;padding:1rem}
+#tab-cramsheet h1{font-size:1.35rem;text-align:center;color:#fff;background:linear-gradient(135deg,var(--mocha),#455a52);padding:.7rem;border-radius:10px;margin-bottom:.3rem}
+#tab-cramsheet h1 span{display:block;font-size:.68rem;font-weight:400;margin-top:.2rem;color:#dcefe4}
+#tab-cramsheet .cols{columns:2;column-gap:1.2rem}
+@media(max-width:800px){#tab-cramsheet .cols{columns:1}}
+#tab-cramsheet .mod{break-inside:avoid;background:#fffefb;border:1.5px solid var(--border);border-radius:10px;padding:.65rem .85rem;margin-bottom:.75rem}
+#tab-cramsheet .mod h2{font-size:.96rem;color:var(--roseD);border-bottom:2px solid var(--roseBorder);padding-bottom:3px;margin-bottom:.35rem}
+#tab-cramsheet .mod h3{font-size:.78rem;color:var(--roseD);margin:.5rem 0 .2rem;text-transform:uppercase;letter-spacing:.03em}
+#tab-cramsheet ul{margin:0 0 .3rem 1.05rem;padding:0}
+#tab-cramsheet li{margin-bottom:.2rem}
+#tab-cramsheet b{color:var(--mocha)}
+#tab-cramsheet table{width:100%;border-collapse:collapse;font-size:.76rem;margin:.25rem 0}
+#tab-cramsheet td,#tab-cramsheet th{border:1px solid var(--border);padding:3px 6px;text-align:left;vertical-align:top}
+#tab-cramsheet th{background:var(--roseBg);color:var(--roseD)}
+#tab-cramsheet .box{border-radius:6px;padding:.4rem .6rem;margin:.25rem 0;font-size:.79rem}
+#tab-cramsheet .crit{background:var(--errBg);border-left:3px solid var(--err)}
+#tab-cramsheet .crit b{color:var(--err)}
+#tab-cramsheet .ok{background:var(--okBg);border-left:3px solid var(--ok)}
+#tab-cramsheet .ok b{color:var(--ok)}
+#tab-cramsheet .warn{background:var(--warnBg);border-left:3px solid var(--warn)}
+#tab-cramsheet .warn b{color:var(--warn)}
+#tab-cramsheet .mnem{background:var(--roseBg);border-radius:6px;padding:.35rem .6rem;font-size:.78rem;margin:.22rem 0}
+#tab-cramsheet .mnem b{color:var(--roseD)}
+#tab-cramsheet p{font-size:.78rem;margin:.15rem 0}
+@media print{#tab-cramsheet{font-size:10.5px}#tab-cramsheet .mod{break-inside:avoid}}
+
+/* FLASHCARDS */
+#tab-flashcards .screen{display:none}
+#tab-flashcards .screen.on{display:block}
+#fc-screen-home{padding:2rem 1rem 4rem}
+.home-wrap{max-width:820px;margin:0 auto}
+.home-hdr{text-align:center;margin-bottom:1.6rem;background:linear-gradient(135deg,var(--mochaD),var(--mocha) 60%,var(--mochaL));border-radius:16px;padding:2.2rem 1.5rem;color:#fff}
+.home-hdr h1{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:900}
+.home-hdr p{margin-top:.5rem;font-size:.86rem;color:rgba(255,255,255,.82)}
+.mode-select-label{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin:0 0 .6rem 2px}
+.mode-select-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin-bottom:1.4rem}
+@media(max-width:640px){.mode-select-row{grid-template-columns:1fr}}
+.mode-btn{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:1.2rem 1rem;text-align:center;cursor:pointer;transition:all .15s;box-shadow:var(--shadow)}
+.mode-btn:hover{border-color:var(--rose);box-shadow:var(--shadow2);transform:translateY(-2px)}
+.mode-btn .mode-icon{font-size:1.8rem;display:block;margin-bottom:.4rem}
+.mode-btn .mode-title{font-family:'Playfair Display',serif;font-weight:700;color:var(--mocha);font-size:1rem}
+.mode-btn .mode-sub{font-size:.73rem;color:var(--tx3);margin-top:.25rem;line-height:1.4}
+.mode-btn.mode-content{border-color:var(--roseBorder)}
+.mode-btn.mode-drug{border-color:var(--okBorder)}
+.mode-btn.mode-all{background:linear-gradient(135deg,var(--roseBg),var(--blushL));border-color:var(--rose)}
+.mod-filter-label{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin:1.2rem 0 .6rem 2px}
+.mod-chip-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.mod-chip{padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface2);color:var(--tx2);font-size:.78rem;font-weight:600;cursor:pointer}
+.mod-chip.on{background:var(--mocha);color:#fff;border-color:var(--mocha)}
+
+#fc-screen-deck{padding:0 0 3rem}
+.deck-topbar{position:sticky;top:44px;z-index:100;background:var(--mochaD);color:#fff;padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.deck-topbar .prog-txt{font-size:.82rem;font-weight:600}
+.deck-topbar-right{display:flex;gap:.5rem;align-items:center}
+.icon-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:6px 13px;border-radius:8px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:5px}
+.icon-btn:hover{background:rgba(255,255,255,.28)}
+.icon-btn.exit-btn{background:rgba(161,58,42,.35);border-color:rgba(220,120,100,.5)}
+.icon-btn.exit-btn:hover{background:rgba(161,58,42,.55)}
+.prog-bar-track{height:5px;background:rgba(255,255,255,.15)}
+.prog-bar-fill{height:100%;background:var(--roseL);transition:width .25s}
+.deck-body{max-width:680px;margin:0 auto;padding:2rem 1.2rem 1rem}
+.topic-badge-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.topic-badge{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--roseD);background:var(--roseBg);border:1px solid var(--roseBorder);border-radius:20px;padding:4px 12px}
+.mod-tag{font-size:.72rem;font-weight:700;color:var(--tx3)}
+.card-scene{perspective:1800px;width:100%;height:420px;margin-bottom:1.4rem}
+.flip-card{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;cursor:pointer}
+.flip-card.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;box-shadow:var(--shadow2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.2rem 2rem;text-align:center;border:1.5px solid var(--border)}
+.card-front{background:var(--surface)}
+.card-back{background:linear-gradient(135deg,var(--blushL),var(--roseBg));transform:rotateY(180deg)}
+.card-label{position:absolute;top:16px;left:20px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3)}
+.card-hint{position:absolute;bottom:16px;font-size:.72rem;color:var(--tx3);font-style:italic}
+.card-q{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--tx);line-height:1.5}
+.card-a{font-size:.94rem;color:var(--tx2);line-height:1.7;max-height:310px;overflow-y:auto;padding:0 .3rem;text-align:left}
+.card-a strong{color:var(--mocha)}
+@media(max-width:600px){.card-scene{height:460px}.card-q{font-size:1.05rem}.card-a{font-size:.86rem}}
+.deck-nav{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.nav-btn{padding:11px 22px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface2);color:var(--mocha);font-weight:700;font-size:.85rem;cursor:pointer;font-family:'Inter',sans-serif}
+.nav-btn:hover:not(:disabled){background:var(--roseBg);border-color:var(--rose)}
+.nav-btn:disabled{opacity:.4;cursor:default}
+.nav-btn.flip-btn{background:var(--mocha);color:#fff;border-color:var(--mocha)}
+.nav-btn.flip-btn:hover{background:var(--mochaD)}
+.dots-row{display:flex;flex-wrap:wrap;gap:5px;margin:1.4rem 0 0;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--borderL);cursor:pointer;transition:all .15s}
+.dot.cur{background:var(--mocha);width:22px;border-radius:5px}
+.dot.seen{background:var(--roseBorder)}
+.mastery-row{text-align:center;margin-top:1rem;display:flex;gap:.6rem;justify-content:center}
+.mastery-btn{padding:8px 18px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);font-size:.78rem;font-weight:600;cursor:pointer;color:var(--tx2)}
+.mastery-btn.got-it{color:var(--ok)}
+.mastery-btn.got-it.active{background:var(--okBg);border-color:var(--okBorder)}
+.mastery-btn.study-again{color:var(--roseD)}
+.mastery-btn.study-again.active{background:var(--roseBg);border-color:var(--roseBorder)}
+</style>
+</head>
+<body>
+
+<div class="master-tabbar">
+  <button class="master-tab-btn on" id="mtab-cramsheet">📋 Cram Sheet</button>
+  <button class="master-tab-btn" id="mtab-flashcards">🗂️ Flashcards</button>
+</div>
+
+<!-- ═══════════ TAB 1: CRAM SHEET ═══════════ -->
+<div id="tab-cramsheet" class="master-panel on">
+<h1>🩺 ADULTS I &amp; II FINAL — HIGH-YIELD CRAM SHEET <span>Modules 1–12 · Every abbreviation spelled out first use · WATCH FOR = red flags · DO THIS = the action</span></h1>
+
+<div class="cols">
+
+<div class="mod">
+<h2>🔪 MODULE 1 — PERIOPERATIVE CARE</h2>
+<ul><li><b>3 phases:</b> Pre-op (decision → OR table) → Intra-op (OR table → PACU) → Post-op (PACU → full recovery).</li>
+<li><b>Urgency:</b> Emergent (now — ruptured aorta) → Urgent (24–36 hr — infected wound) → Required (weeks–months — cataracts) → Elective (anytime — cosmetic).</li>
+<li><b>Consent:</b> Surgeon explains and obtains consent. Nurse only WITNESSES the signature and confirms understanding — never given after sedation.</li></ul>
+<div class="mnem"><b>WHO Surgical Safety Checklist:</b> Sign In (before anesthesia) → Time Out (before incision, whole team stops, anyone can call it) → Sign Out (before leaving OR, counts + specimens).</div>
+<div class="crit"><b>Malignant Hyperthermia:</b> triggered by volatile anesthetics (sevoflurane) + succinylcholine. Signs: temp &gt;40°C, muscle rigidity, tachycardia, rising CO2. <b>Antidote = dantrolene IV</b> + stop the trigger + cool + correct K+/acidosis.</div>
+<div class="mnem"><b>5 W's of post-op fever:</b> Wind (POD 1–2, atelectasis) → Water (POD 3–5, UTI/CAUTI) → Wound (POD 3–7, SSI) → Walking (POD 5+, DVT/PE) → Wonder drugs (anytime, drug fever).</div>
+<ul><li><b>PACU priority = airway first</b>, then VS, neuro, surgical site, pain. Min urine output <b>30 mL/hr</b>.</li>
+<li><b>PCA safety:</b> only the PATIENT presses the button — family pressing it (PCA by proxy) bypasses the safety check and can cause fatal respiratory depression.</li>
+<li><b>DVT prevention:</b> SCDs, early ambulation, no leg dangling, no popliteal pressure.</li></ul>
+</div>
+
+<div class="mod">
+<h2>💧 MODULE 2 — FLUIDS, SODIUM &amp; POTASSIUM</h2>
+<table><tr><th>Fluid type</th><th>Effect</th><th>Use</th></tr>
+<tr><td>Isotonic (0.9% NS, LR)</td><td>Stays in vessels/expands ECF</td><td>Dehydration, blood loss</td></tr>
+<tr><td>Hypotonic (0.45% NS)</td><td>Water into cells (swell)</td><td>Cellular dehydration — ⚠️cerebral edema risk</td></tr>
+<tr><td>Hypertonic (3% NS)</td><td>Water out of cells (shrink)</td><td>Severe hyponatremia — central line only</td></tr></table>
+<div class="crit"><b>Na+ correction rule:</b> max <b>8–10 mEq/L per 24 hr</b>. Too fast → osmotic demyelination syndrome (permanent brainstem damage). HypoNa = brain swells (confusion, seizures). HyperNa = brain shrinks (thirst, agitation, seizures).</div>
+<div class="mnem"><b>Hyperkalemia treatment order — C-BIG-K:</b> Calcium gluconate (protects heart, doesn't lower K+) → Bicarb → Insulin+Glucose (shifts K+ into cells, temporary) → Kayexalate/Lokelma (removes K+ permanently) → dialysis.</div>
+<ul><li><b>IV K+ rule:</b> NEVER IV push (fatal arrhythmia). Max 10 mEq/hr peripheral, always on a pump with cardiac monitoring.</li>
+<li>Hypokalemia ECG: flat/inverted T, prominent U wave. Hyperkalemia ECG: peaked T → wide QRS → sine wave → arrest.</li></ul>
+<div class="warn"><b>Transfusion reactions:</b> Acute hemolytic (ABO mismatch) = fever + chills + BACK PAIN + dark urine → STOP immediately, NS open, notify blood bank. Prime with 0.9% NS ONLY (never LR/dextrose).</div>
+</div>
+
+<div class="mod">
+<h2>🧠 MODULE 3 — NEUROLOGICAL DISORDERS</h2>
+<div class="mnem"><b>BE-FAST:</b> Balance, Eyes, Face droop, Arm weakness, Speech slurred, Time (call 911, note last-known-well time).</div>
+<table><tr><th></th><th>Ischemic (87%)</th><th>Hemorrhagic (13%)</th></tr>
+<tr><td>Cause</td><td>Clot</td><td>Bleed — #1 risk factor is HTN</td></tr>
+<tr><td>tPA?</td><td>YES, within 3–4.5 hr, if BP &lt;185/110</td><td>NEVER — worsens bleeding</td></tr></table>
+<ul><li>CT (no contrast) FIRST — always, before any thrombolytic. Left brain stroke = right body weakness + aphasia. Right brain stroke = left body weakness + neglect + impulsivity.</li>
+<li>TIA = symptoms resolve &lt;24 hr — still a stroke WARNING SIGN, urgent workup.</li></ul>
+<div class="crit"><b>Status epilepticus</b> = seizure &gt;5 min. First-line: IV lorazepam. Never restrain, never put anything in the mouth, side-lying, time it.</div>
+<div class="mnem"><b>Parkinson's — TRAP:</b> Tremor at rest (pill-rolling), Rigidity (cogwheel), Akinesia/bradykinesia, Postural instability. NEVER give haloperidol/metoclopramide (dopamine blockers = acute worsening). Sinemet 30–60 min before meals; high protein blocks absorption.</div>
+<div class="crit"><b>Cushing's Triad</b> (late, severe ↑ICP — herniation imminent): HTN with widened pulse pressure + bradycardia + irregular respirations. HOB 30°, head midline, avoid Valsalva.</div>
+</div>
+
+<div class="mod">
+<h2>❤️ MODULE 4 — CARDIOVASCULAR DISORDERS</h2>
+<table><tr><th>Stage</th><th>BP</th></tr><tr><td>Normal</td><td>&lt;120/80</td></tr><tr><td>Stage 1</td><td>130–139/80–89</td></tr><tr><td>Stage 2</td><td>≥140/≥90</td></tr><tr><td>Crisis</td><td>&gt;180/120</td></tr></table>
+<div class="crit"><b>HTN emergency</b> (organ damage present) = IV meds, ICU, drop MAP 25% in 1st hour only. <b>HTN urgency</b> (no organ damage) = oral meds, fix over 24–48 hr.</div>
+<div class="mnem"><b>HF:</b> Left-sided → backs into LUNGS (crackles, orthopnea, PND, pink frothy sputum, S3). Right-sided → backs into BODY (JVD, edema, ascites, hepatomegaly) — usually caused BY left HF.</div>
+<ul><li>Digoxin therapeutic 0.5–2 ng/mL; hold if HR &lt;60; hypokalemia DOUBLES toxicity risk (yellow-green halos, N/V, bradycardia).</li>
+<li>Stable angina: relieved by rest/NTG &lt;15 min. Unstable: at rest, NOT relieved by NTG = ACS emergency. Prinzmetal: coronary spasm, treat with CCBs.</li>
+<li>STEMI = ST elevation, complete blockage, PCI &lt;90 min. Inferior STEMI (II,III,aVF) → check right-sided leads before nitrates (RV preload-dependent, NTG can cause catastrophic hypotension).</li></ul>
+<table><tr><th></th><th>Arterial (PAD)</th><th>Venous</th></tr>
+<tr><td>Pain</td><td>Claudication/rest pain</td><td>Aching, worse standing</td></tr>
+<tr><td>Ulcer site</td><td>Toes/pressure points</td><td>Medial ankle</td></tr>
+<tr><td>Skin</td><td>Pale, cool, hairless</td><td>Brown, warm, edema</td></tr>
+<tr><td>Treatment</td><td>Revascularize, NO compression</td><td>Compression (check ABI ≥0.8 first!)</td></tr></table>
+</div>
+
+<div class="mod">
+<h2>🫁 MODULE 5 — RESPIRATORY DISORDERS</h2>
+<div class="mnem"><b>OSA — 3 S's:</b> Snoring, Sleepiness, Significant-other report of apnea. Tx order: MAD (mandibular device) → CPAP (1 pressure) → BiPAP (2 pressures, easier exhale) → surgery (UPPP).</div>
+<ul><li><b>Pneumonia:</b> CAP = S. pneumoniae most common. HAP/VAP (48+ hr) = MDROs (MRSA, Pseudomonas). Elderly: confusion may be the ONLY sign — no fever needed. Position: semi-Fowler's.</li></ul>
+<div class="crit"><b>Asthma "silent chest"</b> = so little air moves that wheezing disappears — MORE dangerous than loud wheezing, signals impending respiratory failure. Status asthmaticus = refractory to usual tx → IV steroids + Mg sulfate.</div>
+<table><tr><th></th><th>Blue Bloater (bronchitis)</th><th>Pink Puffer (emphysema)</th></tr>
+<tr><td>Look</td><td>Cyanotic, obese, edematous</td><td>Pink, thin, barrel chest</td></tr>
+<tr><td>Sputum</td><td>Copious</td><td>Minimal</td></tr></table>
+<div class="warn"><b>COPD O2 target 88–92%.</b> These patients rely on low O2 as their breathing drive (hypoxic drive) — too much O2 → respiratory depression. Pursed-lip breathing keeps airways open on exhale.</div>
+</div>
+
+<div class="mod">
+<h2>🦴 MODULE 6 — MUSCULOSKELETAL DISORDERS &amp; TRAUMA</h2>
+<div class="ok"><b>OA vs RA (this RA overlaps with Mod 11):</b> OA = mechanical, NO systemic signs, brief AM stiffness (&lt;30 min), decreased joint space + osteophytes on X-ray. Heberden's = DIP (distal); Bouchard's = PIP (proximal).</div>
+<table><tr><th>Disease</th><th>Ca</th><th>Phos</th><th>Alk Phos</th></tr>
+<tr><td>Osteoporosis</td><td>Normal</td><td>Normal</td><td>Normal (DEXA scan only diagnoses it)</td></tr>
+<tr><td>Osteomalacia</td><td>LOW</td><td>LOW</td><td>HIGH (Vit D deficiency)</td></tr>
+<tr><td>Paget's</td><td>Normal</td><td>Normal</td><td>HIGH (mosaic X-ray, bowed legs)</td></tr></table>
+<ul><li>Osteomyelitis: S. aureus/MRSA &gt;50%. Diabetic foot ulcer &gt;2cm = highly suspicious. Septic arthritis: aspirate synovial fluid, mortality 11%, ~50% involve the knee.</li>
+<li>Open fracture: COVER the wound, do NOT reduce it.</li></ul>
+<div class="crit"><b>Compartment syndrome — 5 Ps:</b> Pain (disproportionate, unrelieved by meds — EARLIEST), Pallor, Pulselessness (LATE), Paresthesia, Paralysis (LATE). Never wait for late signs. Fasciotomy = definitive tx, left open initially.</div>
+<div class="warn"><b>Fat embolism</b> (24–72 hr after long-bone fracture): respiratory distress + altered mental status + petechiae on CHEST/AXILLAE (differentiates from PE).</div>
+</div>
+
+<div class="mod">
+<h2>🔬 MODULE 7 — ENDOCRINE DISORDERS</h2>
+<table><tr><th></th><th>DKA</th><th>HHS</th></tr>
+<tr><td>Type</td><td>Type 1</td><td>Type 2</td></tr>
+<tr><td>Ketones/Acidosis</td><td>YES</td><td>NO</td></tr>
+<tr><td>Glucose</td><td>&gt;300</td><td>&gt;800</td></tr>
+<tr><td>Onset</td><td>Rapid</td><td>Gradual</td></tr></table>
+<div class="crit"><b>DKA IV insulin rules:</b> SHORT-acting regular insulin IV only. Continue drip until SC insulin resumed (stopping early = rebound hyperglycemia). K+ DROPS within the first hour of treatment — monitor closely.</div>
+<div class="mnem"><b>Hypoglycemia (15/15 rule):</b> conscious + &lt;70 mg/dL → 15g simple carbs, recheck in 15 min, repeat. Altered LOC → NEVER oral → IV D50 or IM glucagon.</div>
+<div class="ok"><b>Thyroid:</b> Hypo = everything SLOWS (cold, weight gain, bradycardia, ↑TSH ↓T4). Hyper = everything SPEEDS (heat, weight loss, tachycardia, ↓TSH ↑T3/T4, exophthalmos in Graves'). Thyroid storm: NO aspirin (displaces thyroid hormone, worsens crisis) — use acetaminophen.</div>
+<div class="crit"><b>Addison's vs Cushing's:</b> Addison's = ↓cortisol → ↓Na, ↑K, hypoglycemia, HYPOTENSION, bronzing (only primary — ↑ACTH shares precursor with melanin-stimulating hormone). Cushing's = ↑cortisol → ↑Na, ↓K, hyperglycemia, HYPERTENSION, moon face/buffalo hump/purple striae.</div>
+<div class="mnem"><b>CATS — hypocalcemia:</b> Convulsions, Arrhythmias (prolonged QT), Tetany/Trousseau's+Chvostek's, Stridor/laryngospasm. IV calcium gluconate SLOWLY (vesicant, dilute in D5W NEVER NS).</div>
+</div>
+
+<div class="mod">
+<h2>🫘 MODULE 8 — RENAL &amp; UROLOGIC DISORDERS</h2>
+<table><tr><th>AKI type</th><th>Problem</th></tr>
+<tr><td>Prerenal (60–70%, most common)</td><td>Blood flow TO kidney reduced (hypovolemia, shock)</td></tr>
+<tr><td>Intrarenal</td><td>Direct kidney damage — usually acute tubular necrosis</td></tr>
+<tr><td>Postrenal</td><td>Blockage AFTER kidney (stones, BPH)</td></tr></table>
+<ul><li>AKI diagnostic: creatinine ↑50% above baseline. 4 phases: Onset → Oliguria (wastes build up) → Diuresis (watch dehydration!) → Recovery.</li></ul>
+<table><tr><th>CKD Stage</th><th>GFR (mL/min)</th><th>Meaning</th></tr>
+<tr><td>1</td><td>&gt;90</td><td>Normal function, minimal damage</td></tr>
+<tr><td>2</td><td>60–89</td><td>Mild loss of function</td></tr>
+<tr><td>3</td><td>30–59</td><td>Moderate loss of function</td></tr>
+<tr><td>4</td><td>15–29</td><td>Severe — dialysis planning starts (fistula needs ~3 months to mature)</td></tr>
+<tr><td>5 / ESKD</td><td>&lt;15</td><td>End-stage — dialysis or transplant required</td></tr></table>
+<ul><li>Two biggest drivers of CKD: hypertension and diabetes. #1 cause of death in CKD = cardiovascular disease, not kidney failure itself.</li></ul>
+<div class="crit"><b>Vascular access rules:</b> NEVER take BP/draw blood on the fistula/graft arm. Check bruit (whoosh) and thrill (buzz) — absence = possible clot, notify provider immediately. AV fistula is preferred, needs ~3 months to mature.</div>
+<div class="warn"><b>PD peritonitis:</b> first sign = cloudy effluent. HD disequilibrium syndrome: rapid fluid/urea shifts → cerebral edema (headache, confusion, seizures), more common in first treatments.</div>
+<ul><li>CAUTI risk ↑3–7% per catheter-day — a CMS "never event." Pull catheters ASAP. Elderly UTI often presents as confusion only, not burning/urgency.</li>
+<li>Pyelonephritis: CVA tenderness, fever, flank pain — 2-week antibiotic course (longer than simple cystitis since kidney tissue is harder to clear).</li></ul>
+</div>
+
+<div class="mod">
+<h2>🍽️ MODULE 9 — GASTROINTESTINAL DISORDERS</h2>
+<ul><li>Magnesium 1.8–2.6: LOW Mg = excitable (hyperreflexia, seizures, +Trousseau's). Phosphorus 2.7–4.5: LOW Phos = muscle weakness (even breathing muscles). Refeeding syndrome crashes K+, Phos, AND Mg together — feed slowly.</li></ul>
+<div class="ok"><b>Gastric vs Duodenal ulcer:</b> Gastric = pain 30–60 min AFTER eating, WORSE with food. Duodenal = pain 1.5–3 hr after, wakes at night, RELIEVED by food. ("Gastric = Greater with food; Duodenal = Down with food.")</div>
+<div class="mnem"><b>GET SMASHED — pancreatitis causes:</b> Gallstones, Ethanol, Trauma, Steroids, Mumps, Autoimmune, Scorpion sting, Hyperlipidemia/hypercalcemia, ERCP, Drugs.</div>
+<ul><li>Pancreatitis: Grey Turner's (flank bruising) / Cullen's (belly-button bruising) = severe hemorrhagic disease. Amylase rises fast/falls fast; lipase rises slower but stays elevated longer — more specific. NPO to rest pancreas; avoid meperidine (seizure risk) — use morphine/hydromorphone.</li></ul>
+<table><tr><th></th><th>Ulcerative Colitis</th><th>Crohn's</th></tr>
+<tr><td>Location</td><td>Rectum, continuous, colon only</td><td>Mouth-to-anus, patchy "skip lesions"</td></tr>
+<tr><td>Depth</td><td>Mucosa/submucosa only</td><td>ALL layers (transmural) → fistulas</td></tr>
+<tr><td>Surgery</td><td>Colectomy = CURATIVE</td><td>NOT curative — can recur anywhere</td></tr></table>
+<ul><li>Appendicitis: periumbilical pain → migrates to RLQ (McBurney's point). Rovsing's sign = press LEFT, pain on RIGHT.</li></ul>
+</div>
+
+<div class="mod">
+<h2>🫧 MODULE 10 — HEPATOBILIARY DISORDERS</h2>
+<ul><li>Liver labs: ALT more liver-specific than AST. Over 70% of liver must be damaged before labs go abnormal. Albumin ↓ and PT/INR ↑ (vitamin K won't fix it if liver cells are too damaged to make clotting factors).</li></ul>
+<div class="ok"><b>Jaundice types:</b> Hemolytic/pre-hepatic (too much RBC breakdown), Hepatocellular/hepatic (damaged liver cells, ↑ALT/AST), Obstructive/post-hepatic (blocked bile duct → clay stools, dark urine, itching).</div>
+<div class="crit"><b>Esophageal varices</b> — deadliest cirrhosis complication (10–30% mortality on first bleed, ~70% rebleed risk). Octreotide = ACTIVE bleed. Propranolol = PREVENTION only, never for active bleed. Banding = first-line endoscopic tx.</div>
+<div class="warn"><b>Hepatic encephalopathy:</b> ammonia builds up → confusion → asterixis (flapping tremor) → fetor hepaticus (musty breath). Treat with lactulose (traps ammonia in gut, goal 2–3 soft stools/day) + rifaximin.</div>
+<table><tr><th>Hepatitis</th><th>Transmission</th><th>Chronic?</th></tr>
+<tr><td>A &amp; E</td><td>Fecal-oral</td><td>Never chronic</td></tr>
+<tr><td>B, C, D</td><td>Blood/body fluids</td><td>CAN become chronic (D needs B present)</td></tr></table>
+<ul><li>Cirrhosis: spontaneous bacterial peritonitis can trigger hepatorenal syndrome. #1 cause of death post-transplant = infection.</li>
+<li>Cholecystitis: Murphy's sign (pain on deep RUQ palpation during inspiration). "5 F's" risk: Female, Forty, Fertile, Fat, Family history. Ultrasound = test of choice. Shoulder pain post-lap-chole = normal (CO2 gas, not a complication).</li></ul>
+</div>
+
+<div class="mod">
+<h2>🩸 MODULE 11 — HEMATOLOGIC &amp; IMMUNE DISORDERS</h2>
+<div class="ok"><b>SLE:</b> malar (butterfly) rash, photosensitivity — AVOID SUN (direct flare trigger). ANA positive &gt;95% (sensitive, not specific). Anti-dsDNA = specific, tracks activity. Complement (C3/C4) LOW during flares (being consumed). Lupus nephritis = leading cause of death.</div>
+<div class="ok"><b>RA:</b> bilateral/symmetric SMALL joints, morning stiffness &gt;30–60 min (vs OA &lt;30 min). Anti-CCP more specific than RF, can predate symptoms by years. Pannus destroys the joint. Methotrexate = first-line DMARD; screen for TB before biologics/TNF-blockers.</div>
+<table><tr><th>CD4 count</th><th>Watch for</th></tr>
+<tr><td>&lt;200 (Stage 3/AIDS)</td><td>PCP pneumonia, candidiasis</td></tr>
+<tr><td>&lt;100</td><td>Toxoplasmosis</td></tr>
+<tr><td>&lt;50</td><td>MAC, CMV retinitis</td></tr></table>
+<ul><li>HIV targets CD4+ T-cells. TB can occur at ANY CD4 count. Once Stage 3 (AIDS), classification is PERMANENT even if CD4 improves on ART.</li>
+<li>Transfusion: febrile nonhemolytic = most common (mild). Acute hemolytic (ABO mismatch) = most dangerous (back pain, dark urine — STOP immediately).</li>
+<li>Neutropenia: ANC &lt;1000 = rising infection risk; &lt;500 = high risk (this concept is the same math used again in Module 12).</li></ul>
+</div>
+
+<div class="mod">
+<h2>🎗️ MODULE 12 — ONCOLOGIC DISORDERS &amp; END-OF-LIFE CARE</h2>
+<ul><li>Biopsy = ONLY way to truly confirm cancer. TNM = Tumor size / Node involvement / Metastasis. Grading (cell appearance) ≠ Staging (spread) — different concepts.</li>
+<li>Neoadjuvant = BEFORE surgery (shrink tumor). Adjuvant = AFTER surgery (mop up remaining cells).</li></ul>
+<div class="crit"><b>Neutropenic fever = medical emergency:</b> ANC &lt;1000 + temp ≥100.4°F. Cultures FIRST, then broad-spectrum antibiotics — don't wait for results. Bleeding precautions: platelets &lt;50,000 = increased risk; &lt;10,000 = spontaneous bleeding risk.</div>
+<table><tr><th>Oncologic Emergency</th><th>Key Sign</th></tr>
+<tr><td>SIADH</td><td>Hyponatremia, water retention (lung/brain cancers)</td></tr>
+<tr><td>Hypercalcemia</td><td>Bone pain, shortened QT (bone mets, myeloma)</td></tr>
+<tr><td>SVC syndrome</td><td>Facial/periorbital edema, dyspnea</td></tr>
+<tr><td>Spinal cord compression</td><td>Back pain, bowel/bladder retention — IV steroids STAT</td></tr>
+<tr><td>Tumor lysis syndrome</td><td>↑K+, ↑Phos, ↑uric acid after rapid tumor kill</td></tr></table>
+<div class="mnem"><b>Palliative care vs. Hospice:</b> ALL hospice is palliative care, but NOT all palliative care is hospice. Palliative = any stage, even WITH curative treatment. Hospice = life expectancy &lt;6 months, curative treatment STOPS, patient+family = one unit of care.</div>
+<ul><li>Grief is NOT linear. Post-mortem care: confirm death legally → document time → notify physician → determine autopsy need → THEN prepare the body.</li></ul>
+</div>
+
+</div>
+
+<div class="mod">
+<h2>🥗 BONUS — DIET/NUTRITION &amp; ELECTROLYTE FOOD SOURCES</h2>
+<div class="crit"><b>Why this matters:</b> if a patient's lab shows a HIGH electrolyte, you teach them to AVOID foods high in that electrolyte. If LOW, you teach them to EAT MORE of it (unless they're also fluid/diet restricted for another reason, like a dialysis or heart failure patient).</div>
+<table><tr><th>Electrolyte</th><th>High-Source Foods (avoid if level is HIGH)</th></tr>
+<tr><td><b>Potassium</b></td><td>Bananas, oranges/citrus, potatoes (especially the skin), tomatoes, spinach, avocado, dried fruit (raisins, apricots), melons, dairy, salt substitutes</td></tr>
+<tr><td><b>Phosphorus</b></td><td>Dairy/hard cheese, nuts, processed meats, dark colas, whole grains, organ meats, seeds</td></tr>
+<tr><td><b>Calcium</b></td><td>Milk/dairy, leafy greens (kale, collards), canned salmon/sardines (with bones), fortified orange juice/cereal, tofu</td></tr>
+<tr><td><b>Sodium</b></td><td>Processed/canned foods, cured meats (bacon, deli meat), fast food, soy sauce, canned soups, salted snacks</td></tr></table>
+<div class="ok"><b>Iron-rich foods</b> (for iron-deficiency anemia — remember, this is often a GI bleed until proven otherwise in adults): red meat, organ meat (liver), dark leafy greens, beans/lentils, fortified cereals, dried fruit.</div>
+<ul><li><b>Vitamin C boosts iron absorption</b> — pair iron-rich foods or supplements with citrus/vitamin C. <b>Calcium, tea, and coffee BLOCK iron absorption</b> — don't take iron supplements with milk or coffee.</li>
+<li><b>CKD/dialysis patients</b> are usually restricted on potassium, phosphorus, sodium, AND fluid all at once — but PD (peritoneal dialysis) patients actually need MORE protein and potassium than HD patients since PD removes them continuously.</li>
+<li><b>Renal diet trick:</b> soaking or double-boiling high-potassium vegetables (like potatoes) in water and discarding the water can leach out some potassium before cooking.</li></ul>
+</div>
+
+<div class="mod">
+<h2>⚡ BONUS — ELECTROLYTES QUICK COMPARISON</h2>
+<table><tr><th>Electrolyte</th><th>Normal Range</th><th>LOW causes</th><th>HIGH causes</th></tr>
+<tr><td>Sodium (Na+)</td><td>135–145 mEq/L</td><td>Confusion, seizures, brain SWELLS (water rushes in)</td><td>Thirst, agitation, seizures, brain SHRINKS (water rushes out)</td></tr>
+<tr><td>Potassium (K+)</td><td>3.5–5.0 mEq/L</td><td>Muscle weakness, flat/inverted T-wave + U-wave</td><td>Peaked T-waves → wide QRS → sine wave → cardiac arrest</td></tr>
+<tr><td>Calcium (Ca2+)</td><td>9.0–10.5 mg/dL</td><td>Excitable — tetany, Trousseau's/Chvostek's, seizures, prolonged QT</td><td>Sluggish — "bones, stones, groans, moans," shortened QT</td></tr>
+<tr><td>Magnesium (Mg2+)</td><td>1.8–2.6 mg/dL</td><td>Excitable — hyperreflexia, tremors, seizures (like low Ca)</td><td>Sedation, ↓reflexes, resp. depression (like a benzo overdose)</td></tr>
+<tr><td>Phosphorus (Phos)</td><td>2.7–4.5 mg/dL</td><td>Muscle weakness (even breathing muscles), bone pain</td><td>Usually tied to LOW calcium symptoms (they see-saw opposite each other)</td></tr></table>
+<div class="mnem"><b>Easy memory trick:</b> LOW calcium and LOW magnesium both make the body "twitchy/excitable" (tetany, seizures, hyperreflexia). HIGH calcium and HIGH magnesium both make the body "sluggish" (weak, sedated, slow reflexes). Potassium is the odd one out — it's the HEART electrolyte, so both high AND low K+ can cause dangerous arrhythmias, just different ones.</div>
+</div>
+
+<div class="mod">
+<h2>🧠 BONUS — 12 CRANIAL NERVES QUICK REFERENCE</h2>
+<div class="mnem"><b>Name mnemonic (in order I–XII):</b> "<b>O</b>h <b>O</b>h <b>O</b>h <b>T</b>o <b>T</b>ouch <b>A</b>nd <b>F</b>eel <b>V</b>ery <b>G</b>ood <b>V</b>elvet, <b>A</b>h Heaven" = Olfactory, Optic, Oculomotor, Trochlear, Trigeminal, Abducens, Facial, Vestibulocochlear (auditory), Glossopharyngeal, Vagus, (spinal) Accessory, Hypoglossal.</div>
+<div class="mnem"><b>Sensory/Motor/Both mnemonic:</b> "<b>S</b>ome <b>S</b>ay <b>M</b>arry <b>M</b>oney <b>B</b>ut <b>M</b>y <b>B</b>rother <b>S</b>ays <b>B</b>ig <b>B</b>rains <b>M</b>atter <b>M</b>ore" = Sensory, Sensory, Motor, Motor, Both, Motor, Both, Sensory, Both, Both, Motor, Motor.</div>
+<table><tr><th>#</th><th>Nerve</th><th>Type</th><th>What it does / how to test</th></tr>
+<tr><td>I</td><td>Olfactory</td><td>Sensory</td><td>Smell — test with a familiar scent, one nostril at a time</td></tr>
+<tr><td>II</td><td>Optic</td><td>Sensory</td><td>Vision — test with a visual acuity chart and visual fields</td></tr>
+<tr><td>III</td><td>Oculomotor</td><td>Motor</td><td>Most eye movement, pupil constriction, eyelid opening — <b>a "blown" (fixed/dilated) pupil after head trauma = CN III compression, an emergency sign of rising ICP</b></td></tr>
+<tr><td>IV</td><td>Trochlear</td><td>Motor</td><td>Eye movement (looking down and in)</td></tr>
+<tr><td>V</td><td>Trigeminal</td><td>Both</td><td>Face sensation + chewing muscles — test the corneal (blink) reflex</td></tr>
+<tr><td>VI</td><td>Abducens</td><td>Motor</td><td>Eye movement (looking outward/laterally)</td></tr>
+<tr><td>VII</td><td>Facial</td><td>Both</td><td>Facial expression/movement + taste (front 2/3 of tongue) — <b>ask patient to smile, raise eyebrows, puff cheeks; asymmetry = stroke or Bell's palsy</b></td></tr>
+<tr><td>VIII</td><td>Vestibulocochlear (Auditory)</td><td>Sensory</td><td>Hearing + balance</td></tr>
+<tr><td>IX</td><td>Glossopharyngeal</td><td>Both</td><td>Swallowing, gag reflex, taste (back 1/3 of tongue)</td></tr>
+<tr><td>X</td><td>Vagus</td><td>Both</td><td>Swallowing, gag reflex, and huge parasympathetic control of heart/lungs/gut — <b>damage causes hoarseness, swallowing difficulty, and slowed gag reflex</b></td></tr>
+<tr><td>XI</td><td>Accessory (Spinal)</td><td>Motor</td><td>Shoulder shrug and head turning (trapezius/sternocleidomastoid muscles)</td></tr>
+<tr><td>XII</td><td>Hypoglossal</td><td>Motor</td><td>Tongue movement — <b>ask patient to stick out tongue; deviation to one side = damage on that side</b></td></tr></table>
+<div class="warn"><b>High-yield pairing:</b> CN IX and X are ALWAYS tested together (gag reflex, swallowing) since they overlap so much — this matters hugely in stroke patients before starting oral intake (aspiration risk). CN VII (facial droop) and CN XII (tongue deviation) are the two most tested in stroke assessment because they're the most visually obvious.</div>
+</div>
+
+<div class="mod" style="margin-top:.3rem">
+<h2 style="border-bottom:2px solid var(--err)">🚨 CROSS-MODULE EMERGENCY QUICK-REFERENCE</h2>
+<table><tr><th>Emergency</th><th>Cause</th><th>Key Signs</th><th>Action</th></tr>
+<tr><td>Malignant Hyperthermia</td><td>Volatile anesthetic/succinylcholine</td><td>Temp &gt;40°C, rigidity, tachycardia</td><td>Dantrolene, stop trigger, cool</td></tr>
+<tr><td>Hyperkalemia (cardiac)</td><td>Renal failure, acidosis, tissue damage</td><td>Peaked T-waves, wide QRS</td><td>Calcium gluconate → insulin/glucose → Kayexalate</td></tr>
+<tr><td>Osmotic demyelination</td><td>Correcting Na+ too fast</td><td>Irreversible brainstem damage</td><td>Prevent — correct ≤8–10 mEq/L/24hr</td></tr>
+<tr><td>Cushing's Triad</td><td>Severe ↑ICP</td><td>HTN + bradycardia + irregular resp</td><td>Herniation imminent — call immediately</td></tr>
+<tr><td>Status epilepticus</td><td>Seizure &gt;5 min</td><td>Continuous seizure activity</td><td>IV lorazepam, side-lying, time it</td></tr>
+<tr><td>Hypertensive emergency</td><td>BP &gt;180/120 + organ damage</td><td>Stroke, MI, AKI signs</td><td>IV meds, drop MAP 25% in 1st hr only</td></tr>
+<tr><td>Compartment syndrome</td><td>Fracture, tight cast, crush injury</td><td>Disproportionate pain (earliest)</td><td>Loosen cast, notify provider, fasciotomy</td></tr>
+<tr><td>Fat embolism</td><td>Long-bone fracture, 24–72 hr later</td><td>Resp distress + AMS + chest/axillae petechiae</td><td>Supportive, O2, early stabilization</td></tr>
+<tr><td>DKA</td><td>Type 1 DM, insulin deficiency</td><td>Ketones, acidosis, glucose &gt;300</td><td>IV fluids first, then regular insulin IV</td></tr>
+<tr><td>Thyroid storm</td><td>Hyperthyroidism crisis</td><td>Fever, tachycardia, agitation</td><td>Antithyroids, propranolol, NO aspirin</td></tr>
+<tr><td>Addisonian crisis</td><td>Abrupt steroid withdrawal, stress</td><td>Severe hypotension, shock</td><td>IV hydrocortisone + IV fluids STAT</td></tr>
+<tr><td>Acute hemolytic transfusion rxn</td><td>ABO incompatibility</td><td>Back pain, fever, dark urine</td><td>STOP transfusion, NS open, notify blood bank</td></tr>
+<tr><td>Esophageal variceal bleed</td><td>Portal hypertension</td><td>Hematemesis, hypotension</td><td>Octreotide, banding, NOT propranolol acutely</td></tr>
+<tr><td>Neutropenic fever</td><td>ANC &lt;1000 + chemo/disease</td><td>Temp ≥100.4°F</td><td>Cultures FIRST, then broad-spectrum abx</td></tr>
+<tr><td>Tumor lysis syndrome</td><td>Rapid tumor cell death</td><td>↑K+, ↑Phos, ↑uric acid, ↓Ca</td><td>Aggressive IV fluids, allopurinol, monitor K+</td></tr>
+<tr><td>Spinal cord compression</td><td>Vertebral mets</td><td>Back pain, bowel/bladder retention</td><td>IV corticosteroids STAT, MRI, radiation/surgery</td></tr>
+</table>
+<div class="ok" style="margin-top:.4rem"><b>Fast facts easy to miss:</b> mood = subjective (patient tells you); affect = objective (you observe) — same logic applies to any patient-reported vs. observed finding. Always try least invasive/restrictive intervention first. SSRIs/isotonic fluids/regular insulin are usually the "safest default" answer pattern across NCLEX-style questions. Left-sided problems back up into the lungs; right-sided problems back up into the body (true for both heart failure AND a useful general framework). Anything ending in "-itis" near the abdomen with fever + rigid board-like abdomen = think peritonitis until proven otherwise.</div>
+</div>
+
+<div style="text-align:center;font-size:.72rem;color:#748a80;margin-top:.4rem">Built from your Adults I &amp; II study sheets, Modules 1–12 · Watch For = red flags · Do This = the action · Good luck 💪</div>
+</div>
+<!-- END TAB 1 -->
+
+<!-- ═══════════ TAB 2: FLASHCARDS ═══════════ -->
+<div id="tab-flashcards" class="master-panel">
+
+<div id="fc-screen-home" class="screen on">
+  <div class="home-wrap">
+    <div class="home-hdr">
+      <h1>🗂️ Adults I &amp; II Flashcards</h1>
+      <p>Modules 1–12 · Study just the content, just the drugs, or everything combined</p>
+    </div>
+    <div class="mode-select-label">Choose what to study</div>
+    <div class="mode-select-row">
+      <div class="mode-btn mode-content" data-cat="content">
+        <span class="mode-icon">📖</span>
+        <div class="mode-title">Content Only</div>
+        <div class="mode-sub">Every topic from the cram sheet — no drugs</div>
+      </div>
+      <div class="mode-btn mode-drug" data-cat="drug">
+        <span class="mode-icon">💊</span>
+        <div class="mode-title">Drugs Only</div>
+        <div class="mode-sub">Every key medication across Modules 1–12</div>
+      </div>
+      <div class="mode-btn mode-all" data-cat="all">
+        <span class="mode-icon">🔀</span>
+        <div class="mode-title">Everything</div>
+        <div class="mode-sub">Content and drugs combined, shuffled</div>
+      </div>
+    </div>
+    <div class="mod-filter-label">Or focus on one module (applies to whichever mode you pick next)</div>
+    <div class="mod-chip-row" id="mod-chip-row"></div>
+  </div>
+</div>
+
+<div id="fc-screen-deck" class="screen">
+  <div class="deck-topbar">
+    <span class="prog-txt" id="deck-prog-txt">Card 1 of 20</span>
+    <div class="deck-topbar-right">
+      <button class="icon-btn" id="shuffle-btn">🔀 Shuffle</button>
+      <button class="icon-btn exit-btn" id="exit-btn">✕ Exit</button>
+    </div>
+  </div>
+  <div class="prog-bar-track"><div class="prog-bar-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="deck-body">
+    <div class="topic-badge-row">
+      <span class="topic-badge" id="topic-badge">Topic</span>
+      <span class="mod-tag" id="mod-tag">Module 1</span>
+    </div>
+    <div class="card-scene">
+      <div class="flip-card" id="flip-card">
+        <div class="card-face card-front">
+          <span class="card-label">Question / Topic</span>
+          <div class="card-q" id="card-front-text"></div>
+          <span class="card-hint">👆 tap card to flip</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-label">Answer</span>
+          <div class="card-a" id="card-back-text"></div>
+          <span class="card-hint">👆 tap to flip back</span>
+        </div>
+      </div>
+    </div>
+    <div class="mastery-row">
+      <button class="mastery-btn study-again" id="study-again-btn">🔁 Study Again</button>
+      <button class="mastery-btn got-it" id="got-it-btn">✓ Got It</button>
+    </div>
+    <div class="deck-nav" style="margin-top:1.4rem">
+      <button class="nav-btn" id="prev-btn">← Previous</button>
+      <button class="nav-btn flip-btn" id="flip-btn">↺ Flip Card</button>
+      <button class="nav-btn" id="next-btn">Next →</button>
+    </div>
+    <div class="dots-row" id="dots-row"></div>
+  </div>
+</div>
+
+</div>
+<!-- END TAB 2 -->
+
+<script>
+var MOD_NAMES={1:"Perioperative",2:"Fluids/Electrolytes",3:"Neurological",4:"Cardiovascular",5:"Respiratory",6:"Musculoskeletal",7:"Endocrine",8:"Renal/Urologic",9:"GI",10:"Hepatobiliary",11:"Heme/Immune",12:"Oncology/EOL"};
+
+var CONTENT_CARDS = [
+// MODULE 1
+{m:1,t:"Perioperative Care",cat:"content",f:"Who obtains informed consent, and what is the nurse's role?",b:"<strong>Answer:</strong> The SURGEON obtains consent — explains procedure, risks, benefits, alternatives.<br><strong>Nursing role:</strong> WITNESS the signature and confirm the patient understands. Never after sedation."},
+{m:1,t:"Perioperative Care",cat:"content",f:"What triggers Malignant Hyperthermia, what are the signs, and what is the antidote?",b:"<strong>Trigger:</strong> Volatile anesthetics (sevoflurane) and succinylcholine.<br><strong>Signs:</strong> Temp &gt;40°C, muscle rigidity, tachycardia, rising CO2.<br><strong>Do This:</strong> Dantrolene IV, stop the trigger, cool the patient, correct acidosis/hyperkalemia. No other antidote exists."},
+{m:1,t:"Perioperative Care",cat:"content",f:"What are the 5 W's of post-op fever and their timing?",b:"<strong>Answer:</strong> Wind (POD 1–2, atelectasis), Water (POD 3–5, UTI/CAUTI), Wound (POD 3–7, surgical site infection), Walking (POD 5+, DVT/PE), Wonder drugs (anytime, drug fever)."},
+{m:1,t:"Perioperative Care",cat:"content",f:"Why is 'PCA by proxy' (family pressing the button) dangerous?",b:"<strong>Answer:</strong> The patient's own level of consciousness IS the safety check — if too sedated, they won't push the button. Family pressing it bypasses this and can cause fatal respiratory depression."},
+{m:1,t:"Perioperative Care",cat:"content",f:"What is the minimum acceptable post-op urine output, and what does low output suggest?",b:"<strong>Answer:</strong> Minimum 30 mL/hr. Below this = check Foley for kinks first, then notify provider — may indicate hypovolemia, hemorrhage, or renal compromise."},
+{m:1,t:"Perioperative Care",cat:"content",f:"For an open fracture, what must you do FIRST — and what must you NOT do?",b:"<strong>Do This:</strong> Cover the wound with sterile dressing, immobilize.<br><strong>Don't:</strong> Never attempt to reduce (realign) the fracture — pushing it back drives bacteria deeper into the wound."},
+// MODULE 2
+{m:2,t:"Fluids & Electrolytes",cat:"content",f:"Compare isotonic, hypotonic, and hypertonic IV fluids and what each does to cells.",b:"<strong>Isotonic</strong> (0.9% NS, LR): stays in vessels, no cell shift.<br><strong>Hypotonic</strong> (0.45% NS): water moves INTO cells (swell) — risk of cerebral edema.<br><strong>Hypertonic</strong> (3% NS): water moves OUT of cells (shrink) — central line only, tissue necrosis risk if infiltrated."},
+{m:2,t:"Fluids & Electrolytes",cat:"content",f:"What is the maximum safe correction rate for chronic hyponatremia, and what happens if you go too fast?",b:"<strong>Answer:</strong> Max 8–10 mEq/L per 24 hours.<br><strong>Watch For:</strong> Correcting too fast causes osmotic demyelination syndrome — permanent, irreversible brainstem damage."},
+{m:2,t:"Fluids & Electrolytes",cat:"content",f:"What is the treatment order for hyperkalemia with ECG changes (C-BIG-K)?",b:"<strong>Answer:</strong> Calcium gluconate (protects heart, doesn't lower K+) → Bicarb → Insulin+Glucose (shifts K+ into cells, temporary) → Kayexalate/Lokelma (removes K+ permanently) → dialysis if severe."},
+{m:2,t:"Fluids & Electrolytes",cat:"content",f:"Why must IV potassium NEVER be given by IV push?",b:"<strong>Answer:</strong> IV push potassium causes immediate, fatal cardiac arrest. Always dilute, use an infusion pump, max 10 mEq/hr peripheral, with continuous cardiac monitoring."},
+{m:2,t:"Fluids & Electrolytes",cat:"content",f:"What are the signs of an acute hemolytic transfusion reaction, and what do you do?",b:"<strong>Signs:</strong> Fever, chills, LOWER BACK PAIN, dark urine (hemoglobinuria) — from ABO incompatibility.<br><strong>Do This:</strong> STOP the transfusion immediately, keep the IV open with NS, notify the provider and blood bank."},
+// MODULE 3
+{m:3,t:"Neurological",cat:"content",f:"What does BE-FAST stand for in stroke recognition?",b:"<strong>Answer:</strong> Balance, Eyes (vision changes), Face drooping, Arm weakness, Speech slurred, Time (call 911, note the last-known-well time — determines tPA eligibility)."},
+{m:3,t:"Neurological",cat:"content",f:"What must be confirmed BEFORE giving tPA for a stroke, and what is the treatment window?",b:"<strong>Do This:</strong> Non-contrast CT to rule out hemorrhage — tPA in a hemorrhagic stroke is fatal.<br><strong>Window:</strong> 3–4.5 hours from symptom onset, BP must be &lt;185/110."},
+{m:3,t:"Neurological",cat:"content",f:"What is Cushing's Triad, and what does it indicate?",b:"<strong>Answer:</strong> Hypertension with widened pulse pressure, bradycardia, and irregular respirations.<br><strong>Meaning:</strong> Late sign of severely elevated ICP — brain herniation is imminent. Medical emergency."},
+{m:3,t:"Neurological",cat:"content",f:"What are the 4 cardinal signs of Parkinson's disease (TRAP), and which drugs must be avoided?",b:"<strong>TRAP:</strong> Tremor at rest (pill-rolling), Rigidity (cogwheel), Akinesia/bradykinesia, Postural instability.<br><strong>Avoid:</strong> Haloperidol and metoclopramide — both block dopamine and cause acute worsening."},
+{m:3,t:"Neurological",cat:"content",f:"What is status epilepticus, and what is the first-line treatment?",b:"<strong>Answer:</strong> A seizure lasting more than 5 minutes, or repeated seizures without regaining consciousness between them.<br><strong>Do This:</strong> IV lorazepam is first-line. Never restrain the patient, never put anything in their mouth, position side-lying to protect the airway."},
+// MODULE 4
+{m:4,t:"Cardiovascular",cat:"content",f:"What is the difference between hypertensive urgency and hypertensive emergency?",b:"<strong>Both:</strong> BP &gt;180/120.<br><strong>Urgency:</strong> NO organ damage — oral meds, lower BP over 24–48 hours.<br><strong>Emergency:</strong> WITH organ damage (stroke, MI, AKI) — IV meds, ICU, lower MAP by only 25% in the first hour (too fast causes ischemia)."},
+{m:4,t:"Cardiovascular",cat:"content",f:"Compare left-sided and right-sided heart failure signs.",b:"<strong>Left HF:</strong> backs up into the LUNGS — crackles, orthopnea, PND, pink frothy sputum, S3 gallop.<br><strong>Right HF:</strong> backs up into the BODY — JVD, peripheral edema, ascites, hepatomegaly. Usually caused BY left-sided HF."},
+{m:4,t:"Cardiovascular",cat:"content",f:"Why is nitroglycerin dangerous in an inferior STEMI with right ventricular involvement?",b:"<strong>Answer:</strong> The RV is preload-dependent — it needs adequate venous filling to pump. Nitrates drop preload, causing catastrophic hypotension. Always check right-sided ECG leads (V4R) before giving nitrates in inferior STEMI."},
+{m:4,t:"Cardiovascular",cat:"content",f:"Compare arterial (PAD) and venous ulcers — location, skin, and treatment.",b:"<strong>Arterial:</strong> toes/pressure points, pale/cool/hairless skin, NO compression, revascularize.<br><strong>Venous:</strong> medial ankle, brown/warm/edematous skin, compression therapy — but only after checking ABI ≥0.8 first."},
+{m:4,t:"Cardiovascular",cat:"content",f:"Digoxin toxicity: what are the signs, and why does hypokalemia matter?",b:"<strong>Signs:</strong> Anorexia/nausea, yellow-green visual halos, bradycardia, any arrhythmia.<br><strong>Watch For:</strong> Hypokalemia DOUBLES digoxin toxicity risk, even at a 'therapeutic' level. Hold if HR &lt;60."},
+// MODULE 5
+{m:5,t:"Respiratory",cat:"content",f:"What are the 3 S's of Obstructive Sleep Apnea, and what is the treatment order?",b:"<strong>3 S's:</strong> Snoring, Sleepiness, Significant-other report of witnessed apnea.<br><strong>Treatment order:</strong> MAD (mandibular device) first-line → CPAP (one constant pressure) → BiPAP (two pressures, easier to exhale against) → surgery (UPPP) as last resort."},
+{m:5,t:"Respiratory",cat:"content",f:"Why might an elderly patient with pneumonia NOT have a fever or productive cough?",b:"<strong>Answer:</strong> In older adults, confusion or acute mental status change may be the FIRST and ONLY sign of pneumonia — classic signs can be entirely absent. Never wait for a fever to suspect it."},
+{m:5,t:"Respiratory",cat:"content",f:"What does a 'silent chest' mean in an asthma attack, and why is it dangerous?",b:"<strong>Answer:</strong> So little air is moving that even wheezing becomes inaudible. This is MORE dangerous than loud wheezing — it signals impending respiratory failure and requires immediate escalation."},
+{m:5,t:"Respiratory",cat:"content",f:"Why is the target SpO2 for a COPD patient only 88–92%, not 95–100%?",b:"<strong>Answer:</strong> Chronic CO2 retainers become desensitized to high CO2, so their breathing drive shifts to relying on LOW oxygen (hypoxic drive). Too much supplemental O2 removes this drive and causes respiratory depression."},
+{m:5,t:"Respiratory",cat:"content",f:"Compare Blue Bloater and Pink Puffer COPD presentations.",b:"<strong>Blue Bloater (chronic bronchitis):</strong> cyanotic, obese, edematous, copious sputum, rhonchi.<br><strong>Pink Puffer (emphysema):</strong> pink, thin, barrel chest, pursed-lip breathing, severe dyspnea, minimal sputum."},
+// MODULE 6
+{m:6,t:"Musculoskeletal",cat:"content",f:"How do you tell osteoporosis, osteomalacia, and Paget's disease apart by labs?",b:"<strong>Osteoporosis:</strong> ALL labs normal — diagnosed by DEXA scan only.<br><strong>Osteomalacia:</strong> LOW calcium, LOW phosphorus, HIGH alk phos (vitamin D deficiency).<br><strong>Paget's:</strong> NORMAL calcium, HIGH alk phos (mosaic X-ray, bowed legs)."},
+{m:6,t:"Musculoskeletal",cat:"content",f:"What are the 5 P's of compartment syndrome, and which is the earliest sign?",b:"<strong>5 P's:</strong> Pain (disproportionate, unrelieved by analgesics — EARLIEST), Pallor, Pulselessness (LATE), Paresthesia, Paralysis (LATE).<br><strong>Nursing Intervention:</strong> Never wait for pulselessness or paralysis — act on disproportionate pain immediately."},
+{m:6,t:"Musculoskeletal",cat:"content",f:"What is fat embolism syndrome, when does it occur, and what is the distinguishing finding?",b:"<strong>Answer:</strong> Occurs 24–72 hours after a long-bone or pelvic fracture. Triad: respiratory distress, altered mental status, and petechiae specifically on the CHEST and AXILLAE — this petechiae location differentiates it from a PE."},
+{m:6,t:"Musculoskeletal",cat:"content",f:"What is the key difference in morning stiffness between osteoarthritis and rheumatoid arthritis?",b:"<strong>OA:</strong> brief stiffness (&lt;30 minutes), improves quickly with movement, mechanical/no systemic signs.<br><strong>RA:</strong> prolonged stiffness (&gt;30–60 minutes, often over an hour), systemic symptoms present (fever, fatigue)."},
+{m:6,t:"Musculoskeletal",cat:"content",f:"A diabetic patient has a foot ulcer larger than 2cm that won't heal. What should you suspect?",b:"<strong>Answer:</strong> Osteomyelitis is highly suspicious with any diabetic foot ulcer &gt;2cm. Note: only about 50% of wound cultures return positive even with active infection present."},
+// MODULE 7
+{m:7,t:"Endocrine",cat:"content",f:"Compare DKA and HHS — type of diabetes, ketones, glucose level, and onset.",b:"<strong>DKA:</strong> Type 1, positive ketones/acidosis, glucose &gt;300, rapid onset.<br><strong>HHS:</strong> Type 2, NO ketones/acidosis, glucose &gt;800, gradual onset over days."},
+{m:7,t:"Endocrine",cat:"content",f:"Why does potassium drop during DKA treatment, and what must you monitor?",b:"<strong>Answer:</strong> Acidosis pushes K+ OUT of cells (serum looks normal/high). As insulin corrects the acidosis, K+ shifts back INTO cells, causing serum K+ to drop rapidly — often within the first hour. Monitor and replace closely."},
+{m:7,t:"Endocrine",cat:"content",f:"What is the 15/15 rule for conscious hypoglycemia, and what changes if the patient has altered LOC?",b:"<strong>Conscious + &lt;70 mg/dL:</strong> Give 15g simple carbs, recheck in 15 minutes, repeat if still low.<br><strong>Altered LOC:</strong> NEVER give anything by mouth — give IV D50 or IM/SC glucagon instead."},
+{m:7,t:"Endocrine",cat:"content",f:"Why does aspirin worsen thyroid storm, and what should be used instead?",b:"<strong>Answer:</strong> Aspirin/salicylates displace thyroid hormone from its binding protein, increasing FREE thyroid hormone in circulation and worsening the crisis. Use acetaminophen plus a cooling blanket instead."},
+{m:7,t:"Endocrine",cat:"content",f:"Compare Addison's disease and Cushing's syndrome — sodium, potassium, glucose, and blood pressure.",b:"<strong>Addison's (↓cortisol):</strong> ↓Na, ↑K, hypoglycemia, HYPOTENSION, weight loss, bronzing (primary only).<br><strong>Cushing's (↑cortisol):</strong> ↑Na, ↓K, hyperglycemia, HYPERTENSION, weight gain, moon face/buffalo hump."},
+{m:7,t:"Endocrine",cat:"content",f:"What does the CATS mnemonic stand for in hypocalcemia, and how must IV calcium gluconate be given?",b:"<strong>CATS:</strong> Convulsions, Arrhythmias (prolonged QT), Tetany/Trousseau's+Chvostek's, Stridor/laryngospasm.<br><strong>Do This:</strong> Give IV calcium gluconate SLOWLY, diluted in D5W — NEVER in normal saline (saline increases renal calcium loss) — it is a vesicant."},
+// MODULE 8
+{m:8,t:"Renal/Urologic",cat:"content",f:"Compare prerenal, intrarenal, and postrenal AKI.",b:"<strong>Prerenal (60–70%, most common):</strong> reduced blood flow TO the kidney (hypovolemia, shock) — kidney itself is healthy.<br><strong>Intrarenal:</strong> direct kidney damage, usually acute tubular necrosis.<br><strong>Postrenal:</strong> a blockage AFTER the kidney (stones, BPH)."},
+{m:8,t:"Renal/Urologic",cat:"content",f:"What are the 4 phases of AKI, and which phase requires watching for dehydration?",b:"<strong>Answer:</strong> Onset/Initiation → Oliguria (wastes build up, hyperkalemia risk) → Diuresis (urine output climbs rapidly — WATCH FOR DEHYDRATION here) → Recovery (can take 3–12 months)."},
+{m:8,t:"Renal/Urologic",cat:"content",f:"What are the two things you should NEVER do to a hemodialysis vascular access arm?",b:"<strong>Answer:</strong> Never take a blood pressure or draw blood/start an IV on that arm. Always check for a bruit (whooshing sound) and thrill (buzzing feeling) — absence suggests a clot and requires immediate provider notification."},
+{m:8,t:"Renal/Urologic",cat:"content",f:"What is the first sign of peritonitis in a peritoneal dialysis patient?",b:"<strong>Answer:</strong> Cloudy effluent (drained dialysate fluid) — this requires prompt evaluation with cell count and culture, plus likely antibiotic therapy."},
+{m:8,t:"Renal/Urologic",cat:"content",f:"How might a UTI present differently in an older adult compared to a younger adult?",b:"<strong>Answer:</strong> Older adults often show atypical signs — new confusion, malaise, or incontinence — rather than the classic burning and urgency seen in younger patients."},
+// MODULE 9
+{m:9,t:"Gastrointestinal",cat:"content",f:"How does gastric ulcer pain timing differ from duodenal ulcer pain timing, in relation to eating?",b:"<strong>Gastric:</strong> pain 30–60 minutes AFTER eating, WORSENS with food.<br><strong>Duodenal:</strong> pain 1.5–3 hours after eating, often wakes the patient at night, RELIEVED by eating (food buffers the acid)."},
+{m:9,t:"Gastrointestinal",cat:"content",f:"What does the mnemonic GET SMASHED stand for in acute pancreatitis?",b:"<strong>Answer:</strong> Gallstones, Ethanol, Trauma, Steroids, Mumps/infections, Autoimmune disease, Scorpion sting, Hyperlipidemia/Hypercalcemia, ERCP, Drugs."},
+{m:9,t:"Gastrointestinal",cat:"content",f:"What do Grey Turner's sign and Cullen's sign indicate, and which lab (amylase or lipase) is more specific to the pancreas?",b:"<strong>Grey Turner's</strong> (flank bruising) and <strong>Cullen's</strong> (belly-button bruising) both indicate internal bleeding from severe hemorrhagic pancreatitis. <strong>Lipase</strong> is more pancreas-specific — it rises and stays elevated longer than amylase."},
+{m:9,t:"Gastrointestinal",cat:"content",f:"Compare ulcerative colitis and Crohn's disease — location, depth of damage, and whether surgery is curative.",b:"<strong>Ulcerative Colitis:</strong> starts in rectum, spreads continuously through the colon only, mucosa/submucosa only — colectomy IS curative.<br><strong>Crohn's:</strong> anywhere mouth-to-anus, patchy 'skip lesions,' ALL bowel wall layers (transmural, causes fistulas) — surgery is NOT curative, can recur anywhere."},
+{m:9,t:"Gastrointestinal",cat:"content",f:"What is Rovsing's sign, and what condition does it indicate?",b:"<strong>Answer:</strong> Palpating the LEFT lower quadrant causes pain in the RIGHT lower quadrant — indicates appendicitis. Pain classically starts periumbilical and migrates to McBurney's point in the RLQ."},
+// MODULE 10
+{m:10,t:"Hepatobiliary",cat:"content",f:"Compare the three types of jaundice by cause and key clue.",b:"<strong>Hemolytic (pre-hepatic):</strong> too much RBC breakdown overwhelms the liver.<br><strong>Hepatocellular (hepatic):</strong> damaged liver cells can't process bilirubin — ↑AST/ALT.<br><strong>Obstructive (post-hepatic):</strong> blocked bile duct — clay-colored stools, dark urine, itching."},
+{m:10,t:"Hepatobiliary",cat:"content",f:"Octreotide vs. propranolol for esophageal varices — when is each used?",b:"<strong>Octreotide:</strong> used for an ACTIVE bleed — constricts bleeding vessels.<br><strong>Propranolol:</strong> used to PREVENT a first bleed or rebleed — NOT for treating an active hemorrhage."},
+{m:10,t:"Hepatobiliary",cat:"content",f:"What is hepatic encephalopathy caused by, and how does lactulose treat it?",b:"<strong>Cause:</strong> Ammonia builds up in the blood and reaches the brain (liver can't convert it to urea).<br><strong>Lactulose:</strong> traps ammonia in the gut as an acidic byproduct so it's excreted in stool instead of absorbed — goal is 2–3 soft stools/day."},
+{m:10,t:"Hepatobiliary",cat:"content",f:"Which hepatitis types are fecal-oral and never chronic, versus blood-borne and potentially chronic?",b:"<strong>Fecal-oral, never chronic:</strong> Hepatitis A and E.<br><strong>Blood/body fluid, can become chronic:</strong> Hepatitis B, C, and D (D only occurs with B present)."},
+{m:10,t:"Hepatobiliary",cat:"content",f:"What is Murphy's sign, and what is the diagnostic test of choice for gallstones?",b:"<strong>Murphy's sign:</strong> pain and a breath-catch when palpating deeply under the right ribs during inspiration — indicates cholecystitis.<br><strong>Diagnostic test of choice:</strong> Ultrasound (fast, accurate, no radiation)."},
+// MODULE 11
+{m:11,t:"Heme & Immune",cat:"content",f:"What is the classic rash in SLE, and why is sun protection the #1 teaching point?",b:"<strong>Rash:</strong> Malar (butterfly) rash across the nose and cheeks.<br><strong>Sun protection:</strong> UV light is a DIRECT trigger for SLE flares — this single teaching point can prevent real exacerbations."},
+{m:11,t:"Heme & Immune",cat:"content",f:"Why are complement levels (C3, C4) LOW during an active SLE flare?",b:"<strong>Answer:</strong> Complement proteins are being consumed/used up as they participate in clearing immune complexes during active inflammation — so LOW complement means MORE disease activity, not less."},
+{m:11,t:"Heme & Immune",cat:"content",f:"What CD4 count defines Stage 3 (AIDS), and is this classification permanent?",b:"<strong>Answer:</strong> CD4 &lt;200 cells/mm³, OR any AIDS-defining opportunistic illness regardless of count. Once classified Stage 3, it is PERMANENT — even if antiretroviral therapy later raises the CD4 count."},
+{m:11,t:"Heme & Immune",cat:"content",f:"Compare rheumatoid factor (RF) and anti-CCP antibodies in rheumatoid arthritis.",b:"<strong>RF:</strong> present in most RA patients, but NOT specific/diagnostic alone.<br><strong>Anti-CCP:</strong> MORE specific to RA than RF, and can appear years BEFORE symptoms even start."},
+{m:11,t:"Heme & Immune",cat:"content",f:"What is the difference between the most common and the most dangerous blood transfusion reactions?",b:"<strong>Most common:</strong> Febrile nonhemolytic reaction — caused by antibodies to donor white blood cells, generally mild.<br><strong>Most dangerous:</strong> Acute hemolytic reaction (ABO incompatibility) — back pain, dark urine, fever — STOP transfusion immediately."},
+// MODULE 12
+{m:12,t:"Oncology & EOL",cat:"content",f:"What is the only test that truly confirms a cancer diagnosis, and what's the difference between grading and staging?",b:"<strong>Confirmation:</strong> Biopsy — imaging and tumor markers only raise suspicion.<br><strong>Grading:</strong> how abnormal cells LOOK under a microscope.<br><strong>Staging (TNM):</strong> how far the cancer has SPREAD. These are different concepts — a tumor can be high grade but early stage or vice versa."},
+{m:12,t:"Oncology & EOL",cat:"content",f:"What are the two criteria that define neutropenic fever, and what is the correct treatment sequence?",b:"<strong>Criteria:</strong> ANC &lt;1,000/mm³ AND a temperature ≥100.4°F (38°C).<br><strong>Sequence:</strong> Obtain cultures FIRST, then start broad-spectrum antibiotics promptly — never delay antibiotics to wait for culture results."},
+{m:12,t:"Oncology & EOL",cat:"content",f:"What is the key distinction between palliative care and hospice?",b:"<strong>Answer:</strong> ALL hospice care is palliative care, but NOT all palliative care is hospice. Palliative care can happen at ANY point in illness, even alongside curative treatment. Hospice requires a life expectancy under 6 months and stopping curative treatment."},
+{m:12,t:"Oncology & EOL",cat:"content",f:"Name 3 oncologic emergencies and their key distinguishing sign.",b:"<strong>SIADH:</strong> hyponatremia, water retention (lung/brain cancers).<br><strong>Spinal cord compression:</strong> back pain plus new bowel/bladder retention — IV steroids STAT.<br><strong>Tumor lysis syndrome:</strong> elevated potassium, phosphorus, and uric acid after rapid tumor cell death."},
+{m:12,t:"Oncology & EOL",cat:"content",f:"What is the correct sequence of post-mortem care steps?",b:"<strong>Answer:</strong> Confirm death legally → document the time of death → notify the physician → determine if an autopsy is needed → THEN begin physical preparation of the body (positioning, removing lines unless autopsy required, etc.)."}
+];
+
+var DRUG_CARDS = [
+{m:1,t:"Drug Guide",cat:"drug",f:"Dantrolene — what is it used for and how does it work?",b:"<strong>Used for:</strong> The ONLY antidote for Malignant Hyperthermia.<br><strong>How it works:</strong> Blocks calcium release from the sarcoplasmic reticulum, stopping the uncontrolled muscle contraction driving the hyperthermia.<br><strong>Pearl:</strong> 2.5 mg/kg IV, repeated every 5 min as needed. Must be immediately available in every OR."},
+{m:1,t:"Drug Guide",cat:"drug",f:"Naloxone (Narcan) — what is it used for, and what must you monitor after giving it?",b:"<strong>Used for:</strong> Reversing opioid-induced respiratory depression/overdose.<br><strong>Pearl:</strong> Onset ~2 min IV, but duration (30–90 min) is SHORTER than most opioids — the patient can re-sedate (renarcotize) after it wears off. Monitor closely, repeat dosing may be needed."},
+{m:2,t:"Drug Guide",cat:"drug",f:"Calcium gluconate in hyperkalemia — what does it actually do, and what does it NOT do?",b:"<strong>Does:</strong> Stabilizes the cardiac cell membrane within 1–3 minutes, protecting the heart from arrhythmia.<br><strong>Does NOT:</strong> Lower the potassium level at all — it just buys time while insulin/glucose and Kayexalate/Lokelma actually shift and remove the potassium."},
+{m:2,t:"Drug Guide",cat:"drug",f:"Sodium polystyrene sulfonate (Kayexalate) and Lokelma — how do they remove potassium?",b:"<strong>Mechanism:</strong> Both are cation exchangers that bind potassium in the GI tract and eliminate it in stool — this PERMANENTLY removes K+ from the body (unlike insulin, which only shifts it temporarily).<br><strong>Pearl:</strong> Lokelma has a faster onset (1–2 hr) and doesn't require sorbitol, making it better tolerated than Kayexalate."},
+{m:3,t:"Drug Guide",cat:"drug",f:"Alteplase (tPA) — mechanism, window, and absolute contraindication?",b:"<strong>Mechanism:</strong> Converts plasminogen to plasmin, dissolving the clot causing an ischemic stroke.<br><strong>Window:</strong> 3–4.5 hours from symptom onset.<br><strong>Absolute contraindication:</strong> Hemorrhagic stroke — confirmed by CT before ANY dose is given."},
+{m:3,t:"Drug Guide",cat:"drug",f:"Carbidopa-levodopa (Sinemet) — key timing teaching point and why?",b:"<strong>Teaching:</strong> Take 30–60 minutes BEFORE meals.<br><strong>Why:</strong> High-protein meals compete with levodopa for absorption at the gut and blood-brain barrier, reducing its effectiveness."},
+{m:4,t:"Drug Guide",cat:"drug",f:"Digoxin — therapeutic range, toxicity signs, and the most important safety check before administration?",b:"<strong>Therapeutic:</strong> 0.5–2.0 ng/mL.<br><strong>Toxicity:</strong> Anorexia/nausea, yellow-green visual halos, bradycardia, arrhythmias.<br><strong>Safety check:</strong> Always check apical pulse for 1 full minute and hold if HR &lt;60. Always check potassium — hypokalemia doubles toxicity risk."},
+{m:4,t:"Drug Guide",cat:"drug",f:"Nitroglycerin — mechanism and the two situations where it is absolutely contraindicated?",b:"<strong>Mechanism:</strong> Nitric oxide donor — causes venodilation (↓preload) and arterial dilation (↓afterload).<br><strong>Contraindicated:</strong> (1) PDE-5 inhibitors like sildenafil within 24–48 hours (severe hypotension), (2) Inferior STEMI with confirmed RV involvement (RV is preload-dependent)."},
+{m:5,t:"Drug Guide",cat:"drug",f:"Albuterol vs. Fluticasone in asthma — rescue or controller, and what's the essential teaching point for each?",b:"<strong>Albuterol (SABA):</strong> RESCUE only — use when symptoms start. Needing it &gt;2 days/week = step up therapy.<br><strong>Fluticasone (ICS):</strong> Daily CONTROLLER, taken even when feeling well. Must rinse mouth after every use to prevent oral thrush."},
+{m:6,t:"Drug Guide",cat:"drug",f:"Bisphosphonates (alendronate) — critical administration instructions and why?",b:"<strong>Instructions:</strong> Take in the MORNING, on an EMPTY stomach, with a FULL glass of water, then remain UPRIGHT for 30–60 minutes.<br><strong>Why:</strong> The drug is highly irritating to the esophagus — lying down after taking it can cause severe esophageal erosion."},
+{m:7,t:"Drug Guide",cat:"drug",f:"Glucagon — what is it used for, route, and how fast does it work?",b:"<strong>Used for:</strong> Severe hypoglycemia with altered LOC when the patient cannot safely take anything by mouth.<br><strong>Route:</strong> IM or SC (or IV).<br><strong>Onset:</strong> Raises blood glucose within 5–20 minutes. Secreted naturally by pancreatic alpha cells."},
+{m:7,t:"Drug Guide",cat:"drug",f:"Fludrocortisone — why is it needed in PRIMARY Addison's disease but NOT secondary?",b:"<strong>Answer:</strong> Aldosterone is regulated by the renin-angiotensin-aldosterone system, not by ACTH. In PRIMARY Addison's, the adrenal gland itself is destroyed — all hormones, including aldosterone, are lost. In SECONDARY Addison's (pituitary problem), the adrenal gland is intact and can still make aldosterone — so fludrocortisone isn't needed."},
+{m:8,t:"Drug Guide",cat:"drug",f:"Epoetin alfa (erythropoietin) — used for what, and what is the key teaching point about timing?",b:"<strong>Used for:</strong> Anemia of chronic kidney disease.<br><strong>Timing:</strong> Takes 2–6 weeks to meaningfully raise hemoglobin — it is NOT appropriate for emergency correction of anemia. Check iron/B12/folate first since deficiency blunts the response."},
+{m:8,t:"Drug Guide",cat:"drug",f:"Phenazopyridine — what does it treat, and what important teaching point goes with it?",b:"<strong>Treats:</strong> UTI-related bladder pain and burning ONLY — it does NOT treat the infection itself.<br><strong>Teaching:</strong> Will turn the urine (and sometimes tears) orange — this is expected and harmless."},
+{m:9,t:"Drug Guide",cat:"drug",f:"Sucralfate — why must it be given on an empty stomach, separate from other medications?",b:"<strong>Answer:</strong> Sucralfate needs an acidic environment to form its protective coating over an ulcer. Food and antacids interfere with this. Give on an empty stomach, about 1 hour before meals."},
+{m:9,t:"Drug Guide",cat:"drug",f:"Pancrelipase — what is it, when must it be taken, and what skin care step goes with it?",b:"<strong>What it is:</strong> Pancreatic enzyme replacement for chronic pancreatitis (enzymes the damaged pancreas can no longer make).<br><strong>Timing:</strong> Must be given WITH every meal and snack, not before or after.<br><strong>Skin care:</strong> Wipe the patient's lips afterward to prevent skin irritation from the enzymes."},
+{m:10,t:"Drug Guide",cat:"drug",f:"Lactulose — how does it treat hepatic encephalopathy, and what is the dosing goal?",b:"<strong>Mechanism:</strong> Metabolized into an acidic compound in the colon that traps ammonia there, so it is excreted in the stool instead of absorbed into the blood.<br><strong>Goal:</strong> Titrate to 2–3 soft stools per day — watch for overdose (severe watery diarrhea, dehydration)."},
+{m:10,t:"Drug Guide",cat:"drug",f:"N-acetylcysteine (NAC) — what is it the antidote for, and why does timing matter?",b:"<strong>Antidote for:</strong> Acetaminophen-induced acute liver failure (the #1 cause of acute liver failure in the US).<br><strong>Mechanism:</strong> Replenishes the liver's glutathione stores needed to detoxify the harmful acetaminophen metabolite.<br><strong>Why timing matters:</strong> Earlier administration after overdose is associated with significantly better outcomes."},
+{m:11,t:"Drug Guide",cat:"drug",f:"Hydroxychloroquine in SLE — what is it used for, and what monitoring is required?",b:"<strong>Used for:</strong> Calms skin/joint symptoms in SLE and reduces UV-triggered flares.<br><strong>Monitoring:</strong> Requires regular ophthalmologic (eye) exams due to a risk of retinal toxicity with long-term use."},
+{m:11,t:"Drug Guide",cat:"drug",f:"TMP-SMX and azithromycin/clarithromycin in HIV — what are they used to prevent, and at what CD4 thresholds?",b:"<strong>TMP-SMX:</strong> PCP pneumonia prophylaxis, started once CD4 falls below 200.<br><strong>Azithromycin/clarithromycin:</strong> MAC (Mycobacterium avium complex) prophylaxis, started once CD4 falls below 50."},
+{m:12,t:"Drug Guide",cat:"drug",f:"Octreotide — what is it used for, and how does it differ from propranolol's role in varices?",b:"<strong>Octreotide:</strong> Used for an ACTIVE variceal bleed — constricts splanchnic blood vessels to reduce hemorrhage.<br><strong>Propranolol:</strong> Used only for PREVENTING a first bleed or rebleed — never appropriate for an active hemorrhage."},
+{m:12,t:"Drug Guide",cat:"drug",f:"Filgrastim (G-CSF) — what is it used for, and how does it work?",b:"<strong>Used for:</strong> Stimulating neutrophil recovery after chemotherapy-induced neutropenia.<br><strong>Mechanism:</strong> Stimulates the bone marrow to produce neutrophils faster, shortening the duration of neutropenia and reducing infection risk."}
+];
+
+var CARDS = CONTENT_CARDS.concat(DRUG_CARDS);
+var deck = [], idx = 0, flipped = false, mastered = {}, activeModFilter = "all";
+
+function shuffleArr(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+function buildModChips(){
+  var row = document.getElementById("mod-chip-row");
+  var allChip = document.createElement("button");
+  allChip.className = "mod-chip on";
+  allChip.textContent = "All Modules";
+  allChip.dataset.mod = "all";
+  row.appendChild(allChip);
+  for(var i=1;i<=12;i++){
+    var chip = document.createElement("button");
+    chip.className = "mod-chip";
+    chip.textContent = "M"+i+" — "+MOD_NAMES[i];
+    chip.dataset.mod = i;
+    row.appendChild(chip);
+  }
+  row.querySelectorAll(".mod-chip").forEach(function(el){
+    el.addEventListener("click", function(){
+      row.querySelectorAll(".mod-chip").forEach(function(c){c.classList.remove("on");});
+      this.classList.add("on");
+      activeModFilter = this.dataset.mod;
+    });
+  });
+}
+
+function renderHome(){
+  buildModChips();
+  document.querySelectorAll(".mode-btn").forEach(function(el){
+    el.addEventListener("click", function(){
+      var cat = this.dataset.cat;
+      var pool = (cat === "all") ? CARDS.slice() : CARDS.filter(function(c){return c.cat === cat;});
+      if(activeModFilter !== "all"){
+        pool = pool.filter(function(c){return String(c.m) === String(activeModFilter);});
+      }
+      if(!pool.length){ alert("No cards match that combination — try a different module or mode."); return; }
+      startDeck(shuffleArr(pool));
+    });
+  });
+}
+
+function startDeck(cards){
+  deck = cards; idx = 0; flipped = false;
+  showFCScreen("deck");
+  renderCard();
+}
+
+function showFCScreen(name){
+  document.getElementById("fc-screen-home").classList.toggle("on", name==="home");
+  document.getElementById("fc-screen-deck").classList.toggle("on", name==="deck");
+  window.scrollTo(0,0);
+}
+
+function renderCard(){
+  var c = deck[idx];
+  document.getElementById("deck-prog-txt").textContent = "Card " + (idx+1) + " of " + deck.length;
+  document.getElementById("prog-fill").style.width = Math.round(((idx+1)/deck.length)*100) + "%";
+  document.getElementById("topic-badge").textContent = c.t;
+  document.getElementById("mod-tag").textContent = "Module " + c.m + " — " + MOD_NAMES[c.m];
+  document.getElementById("card-front-text").textContent = c.f;
+  document.getElementById("card-back-text").innerHTML = c.b;
+  var flipCardEl = document.getElementById("flip-card");
+  flipped = false;
+  flipCardEl.classList.remove("flipped");
+  document.getElementById("prev-btn").disabled = (idx === 0);
+  document.getElementById("next-btn").disabled = (idx === deck.length-1);
+  renderDots();
+  updateMasteryButtons();
+}
+
+function renderDots(){
+  var row = document.getElementById("dots-row");
+  row.innerHTML = "";
+  deck.forEach(function(c, i){
+    var dot = document.createElement("span");
+    var key = c.f;
+    var cls = "dot" + (i===idx?" cur":"") + (mastered[key] ? " seen" : "");
+    dot.className = cls;
+    dot.title = "Card " + (i+1);
+    dot.addEventListener("click", function(){ idx = i; renderCard(); });
+    row.appendChild(dot);
+  });
+}
+
+function updateMasteryButtons(){
+  var key = deck[idx].f;
+  var state = mastered[key];
+  document.getElementById("got-it-btn").classList.toggle("active", state === "got-it");
+  document.getElementById("study-again-btn").classList.toggle("active", state === "study-again");
+}
+
+function flipCurrent(){
+  flipped = !flipped;
+  document.getElementById("flip-card").classList.toggle("flipped", flipped);
+}
+function goNext(){ if(idx < deck.length-1){ idx++; renderCard(); } }
+function goPrev(){ if(idx > 0){ idx--; renderCard(); } }
+
+function wireFlashcardApp(){
+  renderHome();
+  document.getElementById("flip-card").addEventListener("click", flipCurrent);
+  document.getElementById("flip-btn").addEventListener("click", flipCurrent);
+  document.getElementById("next-btn").addEventListener("click", goNext);
+  document.getElementById("prev-btn").addEventListener("click", goPrev);
+  document.getElementById("exit-btn").addEventListener("click", function(){ showFCScreen("home"); });
+  document.getElementById("shuffle-btn").addEventListener("click", function(){
+    var cur = deck[idx];
+    deck = shuffleArr(deck);
+    idx = deck.indexOf(cur);
+    if(idx === -1) idx = 0;
+    renderCard();
+    var btn = document.getElementById("shuffle-btn");
+    var orig = btn.innerHTML;
+    btn.innerHTML = "✓ Shuffled!";
+    setTimeout(function(){ btn.innerHTML = orig; }, 1200);
+  });
+  document.getElementById("got-it-btn").addEventListener("click", function(){
+    var key = deck[idx].f;
+    mastered[key] = (mastered[key] === "got-it") ? null : "got-it";
+    updateMasteryButtons(); renderDots();
+  });
+  document.getElementById("study-again-btn").addEventListener("click", function(){
+    var key = deck[idx].f;
+    mastered[key] = (mastered[key] === "study-again") ? null : "study-again";
+    updateMasteryButtons(); renderDots();
+  });
+  document.addEventListener("keydown", function(e){
+    if(!document.getElementById("fc-screen-deck").classList.contains("on")) return;
+    if(!document.getElementById("tab-flashcards").classList.contains("on")) return;
+    if(e.key === "ArrowRight") goNext();
+    else if(e.key === "ArrowLeft") goPrev();
+    else if(e.key === " "){ e.preventDefault(); flipCurrent(); }
+  });
+}
+wireFlashcardApp();
+</script>
+<script>
+function showMasterTab(name){
+  document.getElementById("tab-cramsheet").classList.toggle("on", name==="cramsheet");
+  document.getElementById("tab-flashcards").classList.toggle("on", name==="flashcards");
+  document.getElementById("mtab-cramsheet").classList.toggle("on", name==="cramsheet");
+  document.getElementById("mtab-flashcards").classList.toggle("on", name==="flashcards");
+  window.scrollTo(0,0);
+}
+document.getElementById("mtab-cramsheet").addEventListener("click", function(){ showMasterTab("cramsheet"); });
+document.getElementById("mtab-flashcards").addEventListener("click", function(){ showMasterTab("flashcards"); });
+</script>
+</body>
+</html>
